@@ -1,0 +1,27 @@
+name: Test Homebrew installation
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Install and test
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+          HOMEBREW_NO_INSTALL_CLEANUP: '1'
+        run: |
+          if ! command -v brew; then export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"; fi
+          brew tap jazykorg/tap "$GITHUB_WORKSPACE"
+          brew install jazykorg/tap/jazyk
+          brew test jazykorg/tap/jazyk
+          jazyk --help
