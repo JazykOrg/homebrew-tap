@@ -5,6 +5,7 @@ class Jazyk < Formula
   homepage "https://jazyk.org"
   version "0.2.2"
   license "MIT"
+  revision 1
 
   on_macos do
     on_arm do
@@ -30,11 +31,13 @@ class Jazyk < Formula
 
   def install
     libexec.install Dir["*"]
-    bin.install_symlink libexec/"jazyk"
+    bin.write_exec_script libexec/"jazyk"
   end
 
   test do
     assert_match "usage: jazyk", shell_output("#{bin}/jazyk --help")
     assert_predicate libexec/"lib", :directory?
+    refute_predicate bin/"jazyk", :symlink?
+    assert_match libexec.to_s, (bin/"jazyk").read
   end
 end
