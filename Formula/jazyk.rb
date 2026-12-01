@@ -3,29 +3,28 @@
 class Jazyk < Formula
   desc "Natural language compiler with a persistent semantic graph"
   homepage "https://jazyk.org"
-  version "0.2.2"
+  version "0.2.3"
   license "MIT"
-  revision 1
 
   on_macos do
     on_arm do
-      url "https://github.com/JazykOrg/Jazyk/releases/download/v0.2.2/jazyk-aarch64-apple-darwin.tar.gz"
-      sha256 "051dd51a06365057df4228549f1101c8853bd6e063dc42f9e9a28e0d1081e278"
+      url "https://github.com/JazykOrg/Jazyk/releases/download/v0.2.3/jazyk-aarch64-apple-darwin.tar.gz"
+      sha256 "6a702421064b8da4f834ab75c3e65e1edcf1fd61df5e2c58ba0e38d5553be916"
     end
     on_intel do
-      url "https://github.com/JazykOrg/Jazyk/releases/download/v0.2.2/jazyk-x86_64-apple-darwin.tar.gz"
-      sha256 "2c0acd54e1db1f0d2ede2ebcf0b770aea8bae2c28587a2cff933030db2159216"
+      url "https://github.com/JazykOrg/Jazyk/releases/download/v0.2.3/jazyk-x86_64-apple-darwin.tar.gz"
+      sha256 "442b8701fd93f255d153335ae8e6efb8b19844a7af06f770fefe8e06e0707347"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/JazykOrg/Jazyk/releases/download/v0.2.2/jazyk-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "479c459360447e0146f216825f1b92f5e95ff11994ab36b4b73644a966a19ed6"
+      url "https://github.com/JazykOrg/Jazyk/releases/download/v0.2.3/jazyk-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "f347ce5d76f602063286796bf420aa12f6fb710212e6acb9cd55dc92be10d302"
     end
     on_intel do
-      url "https://github.com/JazykOrg/Jazyk/releases/download/v0.2.2/jazyk-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "5c6a9111e737ee2e6a611aa2322bb43da9118ca6c03fd33ef3ae1020e1ad9c05"
+      url "https://github.com/JazykOrg/Jazyk/releases/download/v0.2.3/jazyk-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "ad9bf35fc99baa6b7ecb2e56cdbfde6f1feb7d23b7d5aa8cbf0a6e86e663a941"
     end
   end
 
